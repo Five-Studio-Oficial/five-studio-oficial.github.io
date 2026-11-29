@@ -1,93 +1,61 @@
 // ============================================================
-// CONFIGURAÇÕES DA FIVE STUDIO
+// FIVE STUDIO — comportamento da página inicial
+// Configurações públicas ficam em config.js (nunca coloque segredos no front-end).
 // ============================================================
-// WhatsApp: código do país + DDD, somente números. Ex.: "5549999999999"
-const WHATSAPP_NUMBER = "";
-const CONTACT_EMAIL = "five.studio235@gmail.com";
+const CFG = window.SITE_CONFIG || {};
 
-// Apenas demonstração local. Não é autenticação segura.
-const DEMO_ADMIN_PASSWORD = "five-demo";
-const STORAGE_KEY = "fiveStudioDemoClients";
-
-// Velocidade do carrossel (pixels por segundo). Menor = mais lento.
+// Velocidades (pixels por segundo). Menor = mais lento.
 const CAROUSEL_SPEED = 45;
+const TICKER_SPEED = 35;
 
 // Tipos de trabalho -> cor do fundo da seção de clientes.
-// "auto" tenta pegar a cor dominante da própria foto.
 const CATEGORIES = {
-  auto:       { label: "Automático (pela cor da foto)", tag: "Projeto",       color: "#7a3fc2" },
-  comida:     { label: "Comida e bebida",               tag: "Gastronomia",   color: "#e0781a" },
-  moda:       { label: "Moda e roupas",                 tag: "Moda",          color: "#7b52d6" },
-  beleza:     { label: "Beleza e estética",             tag: "Beleza",        color: "#d4487f" },
-  tecnologia: { label: "Tecnologia",                    tag: "Tecnologia",    color: "#2f80d6" },
-  natureza:   { label: "Saúde e natureza",              tag: "Bem-estar",     color: "#35a864" },
-  outros:     { label: "Outros",                        tag: "Projeto",       color: "#7a3fc2" }
+  auto:       { tag: "Projeto",     color: "#7a3fc2" },
+  comida:     { tag: "Gastronomia", color: "#e0781a" },
+  moda:       { tag: "Moda",        color: "#7b52d6" },
+  beleza:     { tag: "Beleza",      color: "#d4487f" },
+  tecnologia: { tag: "Tecnologia",  color: "#2f80d6" },
+  natureza:   { tag: "Bem-estar",   color: "#35a864" },
+  outros:     { tag: "Projeto",     color: "#7a3fc2" }
 };
 
 // ------------------------------------------------------------
 // PORTFÓLIO — troque os exemplos por trabalhos reais.
-// Coloque as fotos em cards/ e preencha "image".
-// Exemplo:
+// Coloque as fotos (já comprimidas, ~100 a 200 KB) na pasta cards/ e preencha "image" e "alt":
 //   { name: "Café Central", description: "Cafeteria", category: "comida",
-//     image: "cards/cafe-central.jpg" }
+//     image: "cards/cafe-central.webp", alt: "Fotos de cafés e doces do Café Central" }
+// Categorias: comida, moda, beleza, tecnologia, natureza, outros ou auto (cor da foto).
 // Quando houver ao menos um item sem "demo: true", os exemplos somem.
 // ------------------------------------------------------------
 const PORTFOLIO = [
-  // Card fixo da marca (sempre aparece primeiro no carrossel)
-  { brand: true, name: "FIVE STUDIO", description: "Brand & Technology", category: "outros", image: "cards/Logo_Five_Studio.jpg" },
-  { demo: true, name: "Sabor em destaque", description: "Exemplo: hamburgueria",   category: "comida",     c1: "#f0a030", c2: "#a83a10" },
-  { demo: true, name: "Moda com atitude",  description: "Exemplo: loja de roupas",  category: "moda",       c1: "#8a64e8", c2: "#2c1a63" },
-  { demo: true, name: "Café & confeitaria",description: "Exemplo: cafeteria",       category: "comida",     c1: "#c98a52", c2: "#5a3019", color: "#a0622d" },
-  { demo: true, name: "Beleza em foco",    description: "Exemplo: salão de beleza", category: "beleza",     c1: "#ef6a9f", c2: "#6e1d44" },
-  { demo: true, name: "Tech que conecta",  description: "Exemplo: assistência técnica", category: "tecnologia", c1: "#4a98ea", c2: "#10305a" },
-  { demo: true, name: "Vida e natureza",   description: "Exemplo: espaço de bem-estar", category: "natureza", c1: "#52c27c", c2: "#14452b" }
+  { brand: true, name: "FIVE STUDIO", description: "Brand & Technology", category: "outros", image: "cards/Logo_Five_Studio.jpg", alt: "Logotipo da FIVE STUDIO: símbolo 5F em cinza e roxo" },
+  { demo: true, name: "Sabor em destaque", description: "Exemplo: hamburgueria",        category: "comida",     c1: "#f0a030", c2: "#a83a10" },
+  { demo: true, name: "Moda com atitude",  description: "Exemplo: loja de roupas",       category: "moda",       c1: "#8a64e8", c2: "#2c1a63" },
+  { demo: true, name: "Café & confeitaria",description: "Exemplo: cafeteria",            category: "comida",     c1: "#c98a52", c2: "#5a3019", color: "#a0622d" },
+  { demo: true, name: "Beleza em foco",    description: "Exemplo: salão de beleza",      category: "beleza",     c1: "#ef6a9f", c2: "#6e1d44" },
+  { demo: true, name: "Tech que conecta",  description: "Exemplo: assistência técnica",  category: "tecnologia", c1: "#4a98ea", c2: "#10305a" },
+  { demo: true, name: "Vida e natureza",   description: "Exemplo: espaço de bem-estar",  category: "natureza",   c1: "#52c27c", c2: "#14452b" }
 ];
 
 // ============================================================
-const whatsappButton = document.getElementById("whatsappButton");
-const whatsappHint = document.getElementById("whatsappHint");
-const adminDialog = document.getElementById("adminDialog");
-const adminLoginView = document.getElementById("adminLoginView");
-const adminPanelView = document.getElementById("adminPanelView");
-const adminError = document.getElementById("adminError");
-const clientForm = document.getElementById("clientForm");
-const clientsSection = document.getElementById("clientes");
-const carousel = document.getElementById("carousel");
-const track = document.getElementById("carouselTrack");
-let clients = readClients();
+const $ = id => document.getElementById(id);
+const clientsSection = $("clientes");
+const track = $("carouselTrack");
+const safeText = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
-document.getElementById("year").textContent = new Date().getFullYear();
+$("year").textContent = new Date().getFullYear();
 
-// ---------- WhatsApp ----------
-function setupWhatsApp() {
-  if (WHATSAPP_NUMBER && /^\d+$/.test(WHATSAPP_NUMBER)) {
-    whatsappButton.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent("Olá! Conheci a FIVE STUDIO pelo site e gostaria de conversar.")}`;
-    whatsappHint.textContent = "Você será direcionado para uma conversa com a FIVE STUDIO no WhatsApp.";
-  } else {
-    whatsappButton.href = "mailto:" + CONTACT_EMAIL + "?subject=" + encodeURIComponent("Contato — FIVE STUDIO") + "&body=" + encodeURIComponent("Olá! Conheci a FIVE STUDIO pelo site e gostaria de conversar.");
-    whatsappHint.textContent = "Este botão abre um e-mail para five.studio235@gmail.com.";
+// ---------- WhatsApp (só aparece se o número estiver configurado) ----------
+(function setupWhatsApp() {
+  const btn = $("whatsappButton");
+  if (CFG.WHATSAPP_NUMBER && /^\d{10,15}$/.test(CFG.WHATSAPP_NUMBER)) {
+    btn.href = `https://wa.me/${CFG.WHATSAPP_NUMBER}?text=${encodeURIComponent("Olá! Conheci a FIVE STUDIO pelo site e gostaria de conversar.")}`;
+    btn.classList.remove("hidden");
   }
-}
-setupWhatsApp();
-
-// ---------- Armazenamento ----------
-function readClients() {
-  try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"); }
-  catch { return []; }
-}
-function saveClients() {
-  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(clients)); return true; }
-  catch { return false; }
-}
-function safeText(value) {
-  return String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-}
+})();
 
 // ---------- Cores ----------
-function hexToRgb(hex) {
-  const n = parseInt(hex.replace("#", ""), 16);
-  return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
-}
+function hexToRgb(hex) { const n = parseInt(hex.replace("#", ""), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; }
 function rgbToHsl([r, g, b]) {
   r /= 255; g /= 255; b /= 255;
   const max = Math.max(r, g, b), min = Math.min(r, g, b);
@@ -102,11 +70,11 @@ function rgbToHsl([r, g, b]) {
   }
   return [h, s, l];
 }
-// Converte uma cor em dois tons escuros e ricos para o fundo.
+// Tons escuros (bom contraste com o texto branco da seção).
 function toneFromRgb(rgb) {
   const [h, s] = rgbToHsl(rgb);
   const sat = Math.round(Math.min(.75, Math.max(.4, s)) * 100);
-  return { tone: `hsl(${Math.round(h)} ${sat}% 27%)`, dark: `hsl(${Math.round(h)} ${Math.round(sat * .7)}% 8%)` };
+  return { tone: `hsl(${Math.round(h)} ${sat}% 22%)`, dark: `hsl(${Math.round(h)} ${Math.round(sat * .7)}% 7%)` };
 }
 function extractColor(src) {
   return new Promise(resolve => {
@@ -120,8 +88,7 @@ function extractColor(src) {
         let r = 0, g = 0, b = 0, w = 0;
         for (let i = 0; i < d.length; i += 4) {
           const R = d[i], G = d[i + 1], B = d[i + 2];
-          const mx = Math.max(R, G, B), mn = Math.min(R, G, B);
-          const sat = (mx - mn) / 255, lum = (R + G + B) / 765;
+          const sat = (Math.max(R, G, B) - Math.min(R, G, B)) / 255, lum = (R + G + B) / 765;
           const wt = 0.05 + sat * sat * 4 + (lum > .12 && lum < .9 ? .15 : 0);
           r += R * wt; g += G * wt; b += B * wt; w += wt;
         }
@@ -132,27 +99,23 @@ function extractColor(src) {
     im.src = src;
   });
 }
-function categoryTone(item) {
-  const cat = CATEGORIES[item.category] || CATEGORIES.outros;
-  return toneFromRgb(hexToRgb(item.color || cat.color));
-}
+const categoryTone = item => toneFromRgb(hexToRgb(item.color || (CATEGORIES[item.category] || CATEGORIES.outros).color));
 
 // ---------- Carrossel ----------
-let currentCard = null;
-let sectionVisible = false;
+let currentCard = null, sectionVisible = false;
 
 function getItems() {
   const brand = PORTFOLIO.filter(i => i.brand);
-  const rest = [...PORTFOLIO.filter(i => !i.brand), ...clients];
+  const rest = PORTFOLIO.filter(i => !i.brand);
   const real = rest.filter(i => !i.demo);
   return [...brand, ...(real.length ? real : rest)];
 }
 function cardHTML(item, key) {
   const cat = CATEGORIES[item.category] || CATEGORIES.outros;
   const art = item.image
-    ? `<img src="${safeText(item.image)}" alt="${safeText(item.name)}" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'work-art',textContent:this.alt}))">`
-    : `<div class="work-art" style="--c1:${safeText(item.c1 || "#7a3fc2")};--c2:${safeText(item.c2 || "#25103f")}">${safeText(item.name)}</div>`;
-  const t = (item._tone || categoryTone(item));
+    ? `<img src="${safeText(item.image)}" alt="${safeText(item.alt || item.name)}" loading="lazy" decoding="async" width="900" height="1125">`
+    : `<div class="work-art" role="img" aria-label="${safeText(item.name)} (exemplo ilustrativo)" style="--c1:${safeText(item.c1 || "#7a3fc2")};--c2:${safeText(item.c2 || "#25103f")}">${safeText(item.name)}</div>`;
+  const t = item._tone || categoryTone(item);
   const meta = item.brand ? "" : `<div class="work-meta"><span class="work-tag">${safeText(cat.tag.toUpperCase())}</span><h3>${safeText(item.name)}</h3><p>${safeText(item.description || "Cliente FIVE STUDIO")}</p></div>`;
   return `<article class="work-card${item.brand ? " work-brand" : ""}" data-key="${key}" data-tone="${safeText(t.tone)}" data-dark="${safeText(t.dark)}">${art}${meta}</article>`;
 }
@@ -161,17 +124,15 @@ function renderCarousel() {
   let set = [];
   while (set.length < 6) set = set.concat(items.map((it, k) => ({ it, k })));
   const html = set.map(({ it, k }) => cardHTML(it, k)).join("");
-  track.innerHTML = html + html; // duplicado para o loop contínuo
+  // 2ª cópia só para o loop: escondida de leitores de tela
+  track.innerHTML = html + `<div class="dup" aria-hidden="true">${html}</div>`;
   currentCard = null;
+  setCarouselSpeed();
 
-  const setWidth = track.scrollWidth / 2;
-  track.style.setProperty("--dur", Math.max(30, setWidth / CAROUSEL_SPEED) + "s");
-
-  document.getElementById("portfolioDisclaimer").textContent = items.some(i => i.demo)
-    ? "Os cards acima são exemplos demonstrativos. Substitua por fotos reais em script.js (PORTFOLIO) ou pela área administrativa."
+  $("portfolioDisclaimer").textContent = items.some(i => i.demo)
+    ? "Os cards coloridos são exemplos ilustrativos. Veja trabalhos reais no nosso Instagram."
     : "";
 
-  // Cor automática pela foto
   items.forEach((it, k) => {
     if (it.image && it.category === "auto") {
       extractColor(it.image).then(rgb => {
@@ -183,7 +144,9 @@ function renderCarousel() {
     }
   });
   updateActive();
-  renderAdminList();
+}
+function setCarouselSpeed() {
+  track.style.setProperty("--dur", Math.max(30, track.scrollWidth / 2 / CAROUSEL_SPEED) + "s");
 }
 function updateActive() {
   if (!sectionVisible) return;
@@ -202,110 +165,143 @@ function updateActive() {
   clientsSection.style.setProperty("--tone-dark", best.dataset.dark);
 }
 new IntersectionObserver(([e]) => { sectionVisible = e.isIntersecting; updateActive(); }, { threshold: 0.1 }).observe(clientsSection);
-setInterval(updateActive, 400);
+setInterval(() => { if (!document.hidden) updateActive(); }, 400);
+renderCarousel();
 
-// ---------- Admin ----------
-const categorySelect = document.getElementById("clientCategory");
-categorySelect.innerHTML = Object.entries(CATEGORIES).map(([k, v]) => `<option value="${k}">${v.label}</option>`).join("");
-
-function renderAdminList() {
-  const list = document.getElementById("adminClientList");
-  if (!list) return;
-  list.innerHTML = clients.map((c, i) => `<div class="admin-client-item"><span>${safeText(c.name)}</span><button type="button" data-remove="${i}">Remover</button></div>`).join("");
-  list.querySelectorAll("[data-remove]").forEach(btn => btn.addEventListener("click", () => {
-    clients.splice(Number(btn.dataset.remove), 1); saveClients(); renderCarousel();
-  }));
-}
-// Reduz a foto enviada para caber no armazenamento do navegador
-function fileToDataUrl(file) {
-  return new Promise((resolve, reject) => {
-    const fr = new FileReader();
-    fr.onerror = reject;
-    fr.onload = () => {
-      const im = new Image();
-      im.onerror = reject;
-      im.onload = () => {
-        const max = 900, scale = Math.min(1, max / Math.max(im.width, im.height));
-        const c = document.createElement("canvas");
-        c.width = Math.round(im.width * scale); c.height = Math.round(im.height * scale);
-        c.getContext("2d").drawImage(im, 0, 0, c.width, c.height);
-        resolve(c.toDataURL("image/jpeg", 0.8));
-      };
-      im.src = fr.result;
-    };
-    fr.readAsDataURL(file);
-  });
-}
-
-document.getElementById("adminOpen").addEventListener("click", () => {
-  adminError.textContent = "";
-  adminLoginView.classList.remove("hidden");
-  adminPanelView.classList.add("hidden");
-  document.getElementById("adminPassword").value = "";
-  adminDialog.showModal();
-});
-document.getElementById("adminLogin").addEventListener("click", () => {
-  if (document.getElementById("adminPassword").value === DEMO_ADMIN_PASSWORD) {
-    adminLoginView.classList.add("hidden");
-    adminPanelView.classList.remove("hidden");
-    renderAdminList();
-  } else {
-    adminError.textContent = "Senha incorreta. Confira a senha temporária do protótipo.";
-  }
-});
-document.getElementById("adminPassword").addEventListener("keydown", e => {
-  if (e.key === "Enter") { e.preventDefault(); document.getElementById("adminLogin").click(); }
-});
-document.getElementById("adminLogout").addEventListener("click", () => {
-  adminPanelView.classList.add("hidden"); adminLoginView.classList.remove("hidden");
-});
-clientForm.addEventListener("submit", async e => {
-  e.preventDefault();
-  const name = document.getElementById("clientName").value.trim();
-  const description = document.getElementById("clientDescription").value.trim();
-  const category = categorySelect.value;
-  const file = document.getElementById("clientFile").files[0];
-  let image = document.getElementById("clientImage").value.trim();
-  if (!name) return;
-  if (file) {
-    try { image = await fileToDataUrl(file); }
-    catch { alert("Não foi possível ler essa imagem. Tente outro arquivo."); return; }
-  }
-  clients.push({ name, description, category, image });
-  if (!saveClients()) {
-    clients.pop();
-    alert("A imagem é grande demais para o armazenamento do navegador. Use uma foto menor ou uma URL.");
-    return;
-  }
-  renderCarousel(); clientForm.reset();
-});
-
-// ---------- Faixa de valores (move para a direita) ----------
-const TICKER_SPEED = 35; // pixels por segundo
-const tickerTrack = document.getElementById("tickerTrack");
-function setupTicker() {
-  const w = tickerTrack.scrollWidth / 2;
-  tickerTrack.style.setProperty("--ticker-dur", Math.max(20, w / TICKER_SPEED) + "s");
-}
+// ---------- Faixa de valores ----------
+const tickerTrack = $("tickerTrack");
+function setupTicker() { tickerTrack.style.setProperty("--ticker-dur", Math.max(20, tickerTrack.scrollWidth / 2 / TICKER_SPEED) + "s"); }
 setupTicker();
-window.addEventListener("load", setupTicker);
-window.addEventListener("resize", setupTicker);
+window.addEventListener("load", () => { setupTicker(); setCarouselSpeed(); });
+window.addEventListener("resize", () => { setupTicker(); setCarouselSpeed(); });
 
-// ---------- Menu e diálogo ----------
-document.getElementById("menuToggle").addEventListener("click", () => {
-  const nav = document.getElementById("mainNav");
-  const opened = nav.classList.toggle("open");
-  document.getElementById("menuToggle").setAttribute("aria-expanded", String(opened));
+// ---------- Menu ----------
+$("menuToggle").addEventListener("click", () => {
+  const opened = $("mainNav").classList.toggle("open");
+  $("menuToggle").setAttribute("aria-expanded", String(opened));
 });
 document.querySelectorAll("#mainNav a").forEach(a => a.addEventListener("click", () => {
-  document.getElementById("mainNav").classList.remove("open");
-  document.getElementById("menuToggle").setAttribute("aria-expanded", "false");
+  $("mainNav").classList.remove("open");
+  $("menuToggle").setAttribute("aria-expanded", "false");
 }));
-adminDialog.addEventListener("click", e => {
-  if (e.target === adminDialog) adminDialog.close();
+
+// ============================================================
+// FORMULÁRIO DE CONTATO — validação + proteção contra spam
+// ============================================================
+const form = $("contactForm");
+const statusEl = $("cfStatus");
+const formLoadedAt = Date.now();
+let turnstileToken = "";
+
+// Turnstile (opcional): só a chave pública fica aqui; a secreta fica no serviço que recebe o formulário.
+if (CFG.TURNSTILE_SITE_KEY) {
+  const s = document.createElement("script");
+  s.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+  s.async = true; s.defer = true;
+  s.onload = () => window.turnstile && window.turnstile.render("#turnstileBox", {
+    sitekey: CFG.TURNSTILE_SITE_KEY, theme: "dark",
+    callback: t => { turnstileToken = t; }, "expired-callback": () => { turnstileToken = ""; }
+  });
+  document.head.appendChild(s);
+}
+
+const RULES = {
+  cfName:    v => v.trim().length < 2 ? "Informe seu nome (mínimo 2 letras)." : "",
+  cfEmail:   v => !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()) ? "Informe um e-mail válido, como nome@exemplo.com." : "",
+  cfPhone:   v => v.trim() && !/^[\d\s()+-]{8,20}$/.test(v.trim()) ? "Use apenas números, espaços, ( ) + e -." : "",
+  cfMessage: v => v.trim().length < 10 ? "Conte um pouco mais (mínimo 10 caracteres)." : ""
+};
+function showError(id, msg) {
+  const input = $(id), err = $(id + "Err");
+  err.textContent = msg;
+  input.setAttribute("aria-invalid", msg ? "true" : "false");
+  if (msg) input.setAttribute("aria-describedby", id + "Err"); else input.removeAttribute("aria-describedby");
+  return !msg;
+}
+function validate() {
+  let firstBad = null;
+  Object.keys(RULES).forEach(id => { if (!showError(id, RULES[id]($(id).value)) && !firstBad) firstBad = $(id); });
+  const okConsent = $("cfConsent").checked;
+  $("cfConsentErr").textContent = okConsent ? "" : "Para enviar, é preciso concordar com a Política de Privacidade.";
+  if (!okConsent && !firstBad) firstBad = $("cfConsent");
+  if (firstBad) firstBad.focus();
+  return !firstBad;
+}
+Object.keys(RULES).forEach(id => $(id).addEventListener("blur", () => showError(id, RULES[id]($(id).value))));
+$("cfConsent").addEventListener("change", () => { if ($("cfConsent").checked) $("cfConsentErr").textContent = ""; });
+
+function setStatus(msg, kind) { statusEl.textContent = msg; statusEl.className = "form-status" + (kind ? " is-" + kind : ""); }
+
+form.addEventListener("submit", async e => {
+  e.preventDefault();
+  setStatus("");
+  if (!validate()) return;
+
+  // Anti-spam 1: campo-isca (robôs preenchem; pessoas não veem). Finge sucesso e descarta.
+  if ($("cfWebsite").value) { setStatus("Mensagem enviada! Obrigado.", "ok"); form.reset(); return; }
+  // Anti-spam 2: envio rápido demais (menos de 4 segundos desde que a página abriu).
+  if (Date.now() - formLoadedAt < 4000) { setStatus("Aguarde alguns segundos e clique em enviar novamente.", "error"); return; }
+  // Anti-spam 3: limite de 1 envio por minuto neste navegador.
+  try {
+    const last = Number(localStorage.getItem("fs_last_submit") || 0);
+    if (Date.now() - last < 60000) { setStatus("Você acabou de enviar uma mensagem. Aguarde 1 minuto para enviar outra.", "error"); return; }
+  } catch {}
+  // Anti-spam 4: desafio Turnstile, quando configurado.
+  if (CFG.TURNSTILE_SITE_KEY && !turnstileToken) { setStatus("Conclua a verificação de segurança antes de enviar.", "error"); return; }
+
+  const data = {
+    name: $("cfName").value.trim().slice(0, 80),
+    email: $("cfEmail").value.trim().slice(0, 120),
+    phone: $("cfPhone").value.trim().slice(0, 20),
+    message: $("cfMessage").value.trim().slice(0, 1000)
+  };
+  const btn = $("cfSubmit");
+  btn.disabled = true;
+
+  if (CFG.FORM_ENDPOINT && /^https:\/\//.test(CFG.FORM_ENDPOINT)) {
+    try {
+      const res = await fetch(CFG.FORM_ENDPOINT, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        body: JSON.stringify({ ...data, "cf-turnstile-response": turnstileToken })
+      });
+      if (!res.ok) throw new Error("status " + res.status);
+      try { localStorage.setItem("fs_last_submit", String(Date.now())); } catch {}
+      setStatus("Mensagem enviada! Responderemos em breve pelo e-mail informado.", "ok");
+      form.reset();
+      if (window.turnstile) window.turnstile.reset();
+      turnstileToken = "";
+    } catch {
+      setStatus(`Não foi possível enviar agora. Tente novamente ou escreva para ${CFG.CONTACT_EMAIL}.`, "error");
+    }
+  } else {
+    // Sem serviço de formulário configurado: abre o app de e-mail do visitante.
+    const subject = `Contato pelo site — ${data.name}`;
+    const body = `Nome: ${data.name}\nE-mail: ${data.email}\nTelefone: ${data.phone || "-"}\n\n${data.message}`;
+    window.location.href = `mailto:${CFG.CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    setStatus("Abrimos o seu aplicativo de e-mail com a mensagem pronta. É só enviar!", "ok");
+  }
+  btn.disabled = false;
 });
 
-renderCarousel();
-window.addEventListener("resize", () => {
-  track.style.setProperty("--dur", Math.max(30, track.scrollWidth / 2 / CAROUSEL_SPEED) + "s");
-});
+// ============================================================
+// ANIMAÇÕES — entrada ao rolar + brilho que segue o mouse
+// ============================================================
+(function animations() {
+  const els = document.querySelectorAll(".reveal");
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver(entries => entries.forEach(en => {
+      if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
+    }), { threshold: 0.2 });
+    els.forEach(el => io.observe(el));
+  } else {
+    els.forEach(el => el.classList.add("in"));
+  }
+  document.querySelectorAll(".value-card, .svc").forEach(card => {
+    card.addEventListener("pointermove", e => {
+      const r = card.getBoundingClientRect();
+      card.style.setProperty("--mx", (e.clientX - r.left) + "px");
+      card.style.setProperty("--my", (e.clientY - r.top) + "px");
+    });
+  });
+})();
