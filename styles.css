@@ -489,3 +489,35 @@ body::before{
   .cookie-btn{width:100%;min-width:0;min-height:46px;padding:11px 14px;white-space:normal}
 }
 
+/* AGENDAMENTO — pedido de horário com aprovação manual */
+.booking-section{background:linear-gradient(135deg,#100d14,#15101d 55%,#0d0c10);border-block:1px solid #ffffff0c}
+.booking-grid{display:grid;grid-template-columns:.82fr 1.18fr;align-items:start;gap:58px}
+.booking-intro{position:sticky;top:110px}
+.booking-intro h2{font:600 clamp(38px,4.5vw,56px)/1.08 var(--display);letter-spacing:-1.8px;margin:24px 0 18px}
+.booking-intro h2 span{color:#b77af8}
+.booking-intro>p{max-width:460px;color:#b8b2c0;line-height:1.8}
+.booking-hours{display:grid;gap:4px;margin:28px 0;padding:18px 20px;border:1px solid #ffffff18;border-radius:12px;background:#ffffff06}
+.booking-hours strong{font:600 15px var(--display);margin-bottom:3px}
+.booking-hours span{font-size:13px;color:#c4bdcc}
+.booking-intro .booking-approval{padding-left:14px;border-left:2px solid #9c42f5;font-size:13px}
+.booking-form{min-width:0;padding:28px;border:1px solid #3a3045;border-radius:18px;background:#15121bcc;backdrop-filter:blur(8px)}
+.booking-form h3{font:600 22px var(--display);margin:0 0 10px}
+.booking-fields{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+.booking-wide{grid-column:1/-1}
+.booking-form .field{min-width:0}
+.booking-form input,.booking-form select,.booking-form textarea{width:100%;min-width:0;min-height:46px;padding:12px 14px;background:#09090b;color:#fff;border:1px solid #4a4254;border-radius:8px;font:inherit;font-size:16px}
+.booking-form select:invalid{color:#8f8a98}
+.booking-form textarea{resize:vertical}
+.booking-form input:focus,.booking-form select:focus,.booking-form textarea:focus{outline:2px solid #b77af8;outline-offset:2px}
+.booking-field-hint{display:block;margin-top:6px;color:#b0aab8;font-size:11px}
+.booking-check{margin-top:20px}
+.booking-check label{display:flex;align-items:flex-start;gap:10px;color:#d6d1dd;font-size:13px;line-height:1.6}
+.booking-check input{width:20px;height:20px;flex:none;margin:2px 0 0;accent-color:#9c42f5}
+.booking-check a{color:#e0c8ff;text-decoration:underline}
+.booking-form .full-button{width:100%;min-height:48px;margin-top:20px}
+.booking-form .full-button:disabled{opacity:.65;cursor:wait}
+.booking-status{min-height:22px;margin:14px 0 0;color:#c4bdcc;font-size:12px;line-height:1.65}
+.booking-status.is-ok{color:#9be8b6}
+.booking-status.is-error{color:#ffb3bf}
+@media(max-width:900px){.booking-grid{grid-template-columns:1fr;gap:24px}.booking-intro{position:static}.booking-intro>p{max-width:650px}}
+@media(max-width:560px){.booking-section{padding-block:66px}.booking-grid{gap:20px}.booking-intro h2{font-size:clamp(34px,10vw,44px)}.booking-form{padding:20px 16px}.booking-fields{grid-template-columns:minmax(0,1fr)}.booking-wide{grid-column:auto}.booking-hours{margin:20px 0;padding:16px}.booking-form .full-button{padding-inline:12px}}

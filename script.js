@@ -306,6 +306,109 @@ form.addEventListener("submit", async e => {
 });
 
 // ============================================================
+// ============================================================
+// AGENDAMENTO — pedido sujeito à aprovação da FIVE STUDIO
+// ============================================================
+(function setupBooking() {
+  const form = $("bookingForm");
+  if (!form) return;
+  const dateInput = $("bookingDate");
+  const timeSelect = $("bookingTime");
+  const status = $("bookingStatus");
+  const submit = $("bookingSubmit");
+  const toLocalDate = date => {
+    const local = new Date(date.getTime() - date.getTimezoneOffset() * 60000);
+    return local.toISOString().slice(0, 10);
+  };
+  const today = new Date();
+  const lastDate = new Date(today);
+  lastDate.setDate(lastDate.getDate() + 90);
+  dateInput.min = toLocalDate(today);
+  dateInput.max = toLocalDate(lastDate);
+
+  function updateTimes() {
+    timeSelect.replaceChildren(new Option("Selecione um horário", ""));
+    dateInput.setCustomValidity("");
+    if (!dateInput.value) return;
+    const selected = new Date(dateInput.value + "T12:00:00");
+    const day = selected.getDay();
+    if (day === 0 || day === 6) {
+      dateInput.setCustomValidity("Escolha um dia de segunda a sexta.");
+      status.textContent = "Os pedidos de agendamento são feitos para dias úteis.";
+      return;
+    }
+    for (let minutes = 9 * 60; minutes < 17 * 60; minutes += 30) {
+      const hours = String(Math.floor(minutes / 60)).padStart(2, "0");
+      const mins = String(minutes % 60).padStart(2, "0");
+      timeSelect.add(new Option(hours + ":" + mins, hours + ":" + mins));
+    }
+    status.textContent = "Escolha um horário para solicitar. A empresa ainda precisa confirmar a disponibilidade.";
+  }
+  dateInput.addEventListener("change", updateTimes);
+  if (dateInput.value) updateTimes();
+
+  form.addEventListener("submit", async event => {
+    event.preventDefault();
+    if (!form.reportValidity()) return;
+    const data = {
+      tipo: "Solicitação de agendamento — aguarda aprovação",
+      nome: $("bookingName").value.trim(),
+      empresa: $("bookingBusiness").value.trim(),
+      email: $("bookingEmail").value.trim(),
+      whatsapp: $("bookingPhone").value.trim(),
+      assunto: $("bookingService").value,
+      formato: $("bookingFormat").value,
+      local: $("bookingLocation").value.trim(),
+      data_desejada: dateInput.value,
+      horario_desejado: timeSelect.value,
+      duracao_sugerida: "30 minutos",
+      mensagem: $("bookingMessage").value.trim()
+    };
+    submit.disabled = true;
+    status.className = "booking-status";
+    status.textContent = "Enviando o pedido…";
+
+    if (CFG.FORM_ENDPOINT && /^https:\/\//.test(CFG.FORM_ENDPOINT)) {
+      try {
+        const response = await fetch(CFG.FORM_ENDPOINT, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "Accept": "application/json" },
+          body: JSON.stringify(data)
+        });
+        if (!response.ok) throw new Error("status " + response.status);
+        form.reset();
+        updateTimes();
+        status.className = "booking-status is-ok";
+        status.textContent = "Pedido enviado para análise. A FIVE STUDIO confirmará ou sugerirá outro horário por e-mail ou WhatsApp.";
+      } catch {
+        status.className = "booking-status is-error";
+        status.textContent = "Não foi possível enviar agora. Tente novamente ou escreva para " + CFG.CONTACT_EMAIL + ".";
+      }
+    } else {
+      const subject = "Solicitação de agendamento — " + data.nome;
+      const body = [
+        data.tipo, "",
+        "Nome: " + data.nome,
+        "Empresa: " + data.empresa,
+        "E-mail: " + data.email,
+        "WhatsApp: " + data.whatsapp,
+        "Assunto: " + data.assunto,
+        "Formato: " + data.formato,
+        "Local/observação: " + (data.local || "-"),
+        "Data desejada: " + data.data_desejada,
+        "Horário desejado: " + data.horario_desejado,
+        "Duração sugerida: " + data.duracao_sugerida, "",
+        "Sobre a conversa:", data.mensagem, "",
+        "Este pedido aguarda aprovação da FIVE STUDIO."
+      ].join("\n");
+      window.location.href = "mailto:" + CFG.CONTACT_EMAIL +
+        "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+      status.className = "booking-status";
+      status.textContent = "Seu aplicativo de e-mail será aberto com o pedido pronto. Envie a mensagem para a empresa analisar; o horário só fica confirmado após a resposta da FIVE STUDIO.";
+    }
+    submit.disabled = false;
+  });
+})();
 // ANIMAÇÕES — entrada ao rolar + brilho que segue o mouse
 // ============================================================
 (function animations() {
@@ -326,3 +429,4 @@ form.addEventListener("submit", async e => {
     });
   });
 })();
+

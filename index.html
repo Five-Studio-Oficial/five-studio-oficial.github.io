@@ -46,7 +46,7 @@
     <a class="brand" href="#inicio" aria-label="FIVE STUDIO — início"><img class="brand-img" src="cards/Logo_Five_Studio.jpg" alt="Logotipo da FIVE STUDIO" width="1000" height="545" decoding="async"></a>
     <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false">☰</button>
     <nav id="mainNav">
-      <a href="#inicio">Início</a><a href="#sobre">Sobre nós</a><a href="#clientes">Portfólio</a><a href="#avaliacoes">Avaliações</a><a href="#duvidas">Dúvidas</a>
+      <a href="#inicio">Início</a><a href="#sobre">Sobre nós</a><a href="#clientes">Portfólio</a><a href="#avaliacoes">Avaliações</a><a href="#duvidas">Dúvidas</a><a href="#agendamento">Agendamento</a>
       <a class="nav-cta" href="#contato">Vamos conversar <span>↗</span></a>
     </nav>
   </header>
@@ -145,6 +145,7 @@
       <div class="section-label"><span>04</span> / INFORMAÇÕES</div>
       <div class="faq-heading"><h2>Dúvidas frequentes,<br><span>respostas sem complicação.</span></h2><p>Veja como funciona o primeiro contato, os prazos e os contratos.</p></div>
       <div class="faq-list">
+        <details><summary>O pedido já confirma o agendamento?</summary><p>Não. A data e o horário são uma solicitação. A FIVE STUDIO verifica a agenda e confirma por e-mail ou WhatsApp, ou sugere outra opção.</p></details>
         <details><summary>Quais são os prazos de entrega?</summary><p>O prazo depende do tipo e do tamanho do projeto. Combinamos as etapas e as datas com você antes de começar, e elas ficam registradas na proposta ou no contrato.</p></details>
         <details><summary>Como funciona o contrato?</summary><p>Os serviços, valores, entregas, responsabilidades e prazos são alinhados com o cliente e descritos na proposta e no contrato antes do início do trabalho. Peça os detalhes para a equipe no primeiro contato.</p></details>
         <details><summary>Como começa um projeto com a FIVE STUDIO?</summary><p>Conte sobre seu negócio pelo formulário ou pelo e-mail. A equipe entende o que você precisa e conversa sobre uma proposta adequada ao projeto.</p></details>
@@ -153,10 +154,43 @@
       </div>
     </section>
 
+    <section class="booking-section section-pad" id="agendamento">
+      <div class="section-wrap booking-grid">
+        <div class="booking-intro">
+          <div class="section-label"><span>05</span> / AGENDAMENTO</div>
+          <h2>Vamos conversar<br><span>sobre o seu projeto.</span></h2>
+          <p>Escolha uma data e um horário para solicitar uma conversa com a FIVE STUDIO.</p>
+          <div class="booking-hours">
+            <strong>Horários para solicitação</strong>
+            <span>Segunda a sexta · das 9h às 17h</span>
+            <span>Conversas de aproximadamente 30 minutos</span>
+          </div>
+          <p class="booking-approval">O pedido não reserva o horário automaticamente. A FIVE STUDIO vai analisar a disponibilidade e confirmar ou sugerir outro horário por e-mail ou WhatsApp.</p>
+        </div>
+        <form class="booking-form" id="bookingForm">
+          <h3>Solicitar agendamento</h3>
+          <div class="booking-fields">
+            <div class="field"><label for="bookingName">Seu nome *</label><input id="bookingName" name="name" type="text" required minlength="2" maxlength="80" autocomplete="name" placeholder="Nome completo"></div>
+            <div class="field"><label for="bookingBusiness">Empresa ou estabelecimento *</label><input id="bookingBusiness" name="business" type="text" required maxlength="100" autocomplete="organization" placeholder="Nome do negócio"></div>
+            <div class="field"><label for="bookingEmail">E-mail *</label><input id="bookingEmail" name="email" type="email" required maxlength="120" autocomplete="email" placeholder="voce@exemplo.com"></div>
+            <div class="field"><label for="bookingPhone">WhatsApp *</label><input id="bookingPhone" name="phone" type="tel" required minlength="8" maxlength="20" autocomplete="tel" inputmode="tel" placeholder="(49) 90000-0000"></div>
+            <div class="field"><label for="bookingService">Assunto da conversa *</label><select id="bookingService" name="service" required><option value="">Selecione uma opção</option><option>Apresentar meu negócio</option><option>Marketing e divulgação</option><option>Conteúdo, foto ou vídeo</option><option>Identidade visual</option><option>Outro assunto</option></select></div>
+            <div class="field"><label for="bookingFormat">Formato da conversa *</label><select id="bookingFormat" name="format" required><option value="">Selecione uma opção</option><option>Videochamada</option><option>Ligação telefônica</option><option>Presencial</option></select></div>
+            <div class="field"><label for="bookingLocation">Local ou observação de acesso</label><input id="bookingLocation" name="location" type="text" maxlength="160" placeholder="Opcional; preencha se necessário"></div>
+            <div class="field"><label for="bookingDate">Data desejada *</label><input id="bookingDate" name="date" type="date" required></div>
+            <div class="field"><label for="bookingTime">Horário desejado *</label><select id="bookingTime" name="time" required><option value="">Selecione uma data primeiro</option></select><small class="booking-field-hint">De segunda a sexta, entre 9h e 17h.</small></div>
+            <div class="field booking-wide"><label for="bookingMessage">O que gostaria de conversar? *</label><textarea id="bookingMessage" name="message" rows="4" required minlength="10" maxlength="800" placeholder="Conte brevemente sobre o que precisa."></textarea></div>
+          </div>
+          <div class="booking-check"><label><input id="bookingConsent" type="checkbox" required><span>Concordo com o uso dos meus dados para que a FIVE STUDIO responda à solicitação. <a href="privacidade.html" target="_blank" rel="noopener">Política de Privacidade</a>.</span></label></div>
+          <button class="button button-primary full-button" type="submit" id="bookingSubmit">Enviar pedido para aprovação <span>↗</span></button>
+          <p class="booking-status" id="bookingStatus" role="status" aria-live="polite">O horário só será confirmado após o retorno da empresa.</p>
+        </form>
+      </div>
+    </section>
     <section class="contact-section" id="contato"><div class="contact-glow"></div>
       <div class="section-wrap contact-inner contact-grid">
         <div class="contact-copy">
-          <div class="section-label"><span>05</span> / VAMOS CONVERSAR</div>
+          <div class="section-label"><span>06</span> / VAMOS CONVERSAR</div>
           <h2>Tem um projeto<br>em mente? <span>Vamos nessa.</span></h2>
           <p>Conte pra gente o que você está construindo. Estamos prontos para conhecer seu negócio e propor o próximo passo.</p>
           <a class="button button-primary whatsapp-button hidden" id="whatsappButton" href="#" target="_blank" rel="noopener noreferrer">Chamar no WhatsApp <span>↗</span></a>
