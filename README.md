@@ -19,7 +19,7 @@ robots.txt, sitemap.xml, site.webmanifest
 ```
 
 ## Publicação e Google
-O GitHub Pages publica o site automaticamente a partir da branch `main`. Endereço público: `https://angeloospanhol-oss.github.io/Five_Studio/`.
+O GitHub Pages publica o site automaticamente a partir da branch `main`. Endereço público: `https://five-studio-oficial.github.io/`.
 
 `robots.txt` e `sitemap.xml` já apontam para esse endereço. Depois da publicação, adicione o site ao Google Search Console e envie o sitemap. A inclusão nos resultados pode levar tempo e não é garantida. Para usar outro domínio no futuro, atualize os endereços em `index.html`, `privacidade.html`, `termos.html`, `robots.txt` e `sitemap.xml`.
 
