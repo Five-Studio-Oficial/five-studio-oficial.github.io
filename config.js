@@ -17,7 +17,7 @@ window.SITE_CONFIG = {
   // Formulário de contato. Cole aqui o endereço público do seu serviço de
   // formulários (ex.: Formspree: "https://formspree.io/f/xxxxxxxx").
   // Vazio = o formulário abre o app de e-mail do visitante como alternativa.
-  FORM_ENDPOINT: "",
+  FORM_ENDPOINT: "https://formspree.io/f/mgakjnav",
 
   // Proteção anti-spam opcional (Cloudflare Turnstile). Use só a chave PÚBLICA
   // ("site key"). A chave secreta fica no painel do serviço, nunca aqui.
@@ -27,3 +27,4 @@ window.SITE_CONFIG = {
   // Só é carregado se o visitante aceitar os cookies. Vazio = sem analytics.
   ANALYTICS_ID: ""
 };
+
