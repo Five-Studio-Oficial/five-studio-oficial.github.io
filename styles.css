@@ -332,6 +332,104 @@ body::before{
 .svc{background:radial-gradient(200px circle at var(--mx) var(--my),#9c42f526,transparent 65%),#ffffff06}
 .svc.in:hover{transform:translateY(-6px)}
 
+/* ===== Equipe, avaliações e dúvidas ===== */
+.team-section{padding-top:96px}
+.team-heading,.faq-heading{display:flex;align-items:end;justify-content:space-between;gap:32px;margin:14px 0 38px}
+.team-heading h2,.faq-heading h2,.reviews-grid h2{font:600 clamp(34px,4.5vw,54px)/1.08 var(--display);letter-spacing:-1.8px;margin:8px 0 0}
+.team-heading h2 span,.faq-heading h2 span,.reviews-grid h2 span{color:#b77af8}
+.team-heading>p,.faq-heading>p{max-width:370px;color:#b8b2c0;font-size:14px;line-height:1.8;margin:0 0 5px}
+.team-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.team-card{position:relative;min-height:286px;padding:24px 18px;border:1px solid #ffffff12;border-radius:16px;background:linear-gradient(150deg,#19171e,#100f12);overflow:hidden;transition:transform .25s,border-color .25s}
+.team-card:hover{transform:translateY(-5px);border-color:#9c42f577}
+.team-featured{border-color:#9c42f555;background:linear-gradient(150deg,#241832,#121015)}
+.team-number{position:absolute;top:18px;right:18px;color:#827b8b;font:500 11px var(--display);letter-spacing:1px}
+.team-avatar{width:52px;height:52px;display:grid;place-items:center;border-radius:15px;background:linear-gradient(135deg,#ad66ef,#612a9f);box-shadow:0 8px 26px #9c42f52b;font:600 22px var(--display);margin:10px 0 18px}
+.team-card h3{font:600 21px var(--display);margin:0 0 3px}
+.team-card p{font-size:12px;color:#b8b2c0;line-height:1.65;margin:8px 0}
+.team-card .team-role{color:#e0c8ff;font-size:12px;font-weight:600;margin:0}
+.team-skill{display:inline-block;margin-top:10px;padding:5px 8px;border:1px solid #ffffff18;border-radius:99px;color:#ccc3d5;font-size:10px}
+.reviews-section{background:linear-gradient(115deg,#17101f,#0d0c10 68%);border-block:1px solid #ffffff0c}
+.reviews-grid{display:grid;grid-template-columns:1fr .8fr;align-items:center;gap:70px}
+.reviews-grid>div>p{max-width:470px;color:#b8b2c0;line-height:1.8;margin-top:20px}
+.review-prompt{display:flex;align-items:center;gap:14px;margin-top:30px;color:#c9c2d1;font-size:13px}
+.review-stars{letter-spacing:4px;color:#e8b958;font-size:21px}
+.review-privacy{font-size:12px;color:#a9a3b1}
+.review-form{padding:28px;border:1px solid #ffffff18;border-radius:18px;background:#0d0c10d9}
+.review-form h3{font:600 22px var(--display);margin:0 0 20px}
+.review-form>label{display:block;margin:14px 0 7px;color:#d6d1dd;font-size:13px}
+.review-form input:not([type=hidden]),.review-form textarea{width:100%;min-height:46px;padding:12px 14px;background:#09090b;color:#fff;border:1px solid #4a4254;border-radius:8px;font:inherit;font-size:15px;resize:vertical}
+.review-form input::placeholder,.review-form textarea::placeholder{color:#8f8a98}
+.rating-picker{display:flex;gap:7px}
+.rating-picker button{width:42px;height:42px;padding:0;border:1px solid #514538;border-radius:8px;background:#17140f;color:#e8b958;font-size:27px;cursor:pointer}
+.rating-picker button:hover,.rating-picker button:focus-visible{background:#e8b95820;border-color:#e8b958}
+.review-form .full-button{width:100%;min-height:48px;margin-top:18px}
+.review-status{margin:12px 0 0;color:#b8b2c0;font-size:12px;line-height:1.6}
+.faq-section{padding-top:100px;padding-bottom:110px}
+.faq-list{max-width:900px;margin-left:auto;border-top:1px solid #ffffff1a}
+.faq-list details{border-bottom:1px solid #ffffff1a}
+.faq-list summary{position:relative;list-style:none;padding:22px 44px 22px 4px;cursor:pointer;font:500 17px var(--display)}
+.faq-list summary::-webkit-details-marker{display:none}
+.faq-list summary:after{content:"+";position:absolute;right:8px;top:17px;color:#c998ff;font:400 25px var(--font);transition:transform .2s}
+.faq-list details[open] summary:after{content:"−"}
+.faq-list details p{max-width:760px;margin:0;padding:0 40px 22px 4px;color:#b8b2c0;font-size:14px;line-height:1.8}
+.work-card>img{width:100%;height:100%;object-fit:cover;display:block}
+.work-card:not(.work-brand):after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,#09090be8);pointer-events:none}
+.work-meta{z-index:1}
+.portfolio-disclaimer{max-width:840px;margin:14px auto;color:#f1e9f8}
+@media(max-width:1000px){.team-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.team-card{min-height:255px}}
+@media(max-width:800px){.team-heading,.faq-heading{display:block}.team-heading>p,.faq-heading>p{margin-top:14px}.reviews-grid{grid-template-columns:1fr;gap:32px}.faq-list{margin:0}}
+@media(max-width:560px){.team-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.team-card{padding:19px 14px;min-height:268px}.team-card h3{font-size:19px}.team-card p{font-size:11px}.team-skill{font-size:9px}.review-form{padding:22px 18px}.faq-list summary{font-size:15px}}
+@media(max-width:380px){.team-grid{grid-template-columns:1fr}.team-card{min-height:unset}}
+
+/* Ajustes para celulares estreitos e tablets */
+@media(max-width:800px){
+  .hero{min-height:0;padding-block:56px 52px;gap:4px}
+  .hero-actions{align-items:stretch;flex-direction:column;gap:14px}
+  .hero-actions .button{width:auto}
+  .hero-actions .text-link{min-height:44px;display:inline-flex;align-items:center}
+  .hero-visual{min-height:clamp(330px,88vw,420px);overflow:hidden}
+  .ring-one{width:min(78vw,340px)}
+  .ring-two{width:min(94vw,410px)}
+  .tag-top{top:30px;right:2px}
+  .tag-bottom{bottom:34px;left:2px}
+  .hero-index{right:4px;bottom:3px}
+  .site-header nav{max-height:calc(100dvh - 72px);overflow-y:auto;overscroll-behavior:contain}
+  .section-wrap{width:min(100% - 36px,1160px)}
+}
+@media(max-width:560px){
+  .section-pad{padding-block:66px}
+  .section-wrap{width:calc(100% - 32px)}
+  .hero{padding-top:44px}
+  .hero h1.hero-name{font-size:clamp(58px,18vw,86px);letter-spacing:-3px}
+  .hero-description{font-size:15px}
+  .hero-proof{align-items:flex-start;margin-top:32px}
+  .hero-proof p{line-height:1.6}
+  .hero-visual{min-height:clamp(310px,90vw,380px)}
+  .visual-card{width:min(74vw,300px)}
+  .floating-tag{font-size:10px;padding:9px 10px}
+  .about-visual{width:100%;overflow:hidden}
+  .clients-heading{margin-bottom:26px}
+  .work-card{width:min(76vw,280px)}
+  .reviews-grid{gap:26px}
+  .team-section,.faq-section{padding-block:66px}
+  .team-grid{grid-template-columns:1fr 1fr}
+  .team-card{min-width:0}
+  .insta-cta{gap:11px;padding:12px}
+  .insta-arrow{margin-left:auto}
+  .contact-inner{padding-block:66px}
+  .contact-form{min-width:0}
+  .site-footer{width:calc(100% - 32px)}
+  .footer-right{gap:12px}
+}
+@media(max-width:360px){
+  .team-grid{grid-template-columns:1fr}
+  .hero-proof p{font-size:10px;letter-spacing:.8px}
+  .floating-tag{max-width:calc(100% - 24px)}
+  .section-label{letter-spacing:1.3px}
+  .rating-picker{gap:5px}
+  .rating-picker button{width:38px;height:40px}
+}
+
 @media(prefers-reduced-motion:reduce){
   .js .reveal{opacity:1}.js .reveal.in{animation:none}
   .value-card:after,.value-icon,.value-icon:before,.tg,.sk-star,.sk-plus,.dt{animation:none!important}

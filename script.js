@@ -29,12 +29,12 @@ const CATEGORIES = {
 // ------------------------------------------------------------
 const PORTFOLIO = [
   { brand: true, name: "FIVE STUDIO", description: "Brand & Technology", category: "outros", image: "cards/Logo_Five_Studio.jpg", alt: "Logotipo da FIVE STUDIO: símbolo 5F em cinza e roxo" },
-  { demo: true, name: "Sabor em destaque", description: "Exemplo: hamburgueria",        category: "comida",     c1: "#f0a030", c2: "#a83a10" },
-  { demo: true, name: "Moda com atitude",  description: "Exemplo: loja de roupas",       category: "moda",       c1: "#8a64e8", c2: "#2c1a63" },
-  { demo: true, name: "Café & confeitaria",description: "Exemplo: cafeteria",            category: "comida",     c1: "#c98a52", c2: "#5a3019", color: "#a0622d" },
-  { demo: true, name: "Beleza em foco",    description: "Exemplo: salão de beleza",      category: "beleza",     c1: "#ef6a9f", c2: "#6e1d44" },
-  { demo: true, name: "Tech que conecta",  description: "Exemplo: assistência técnica",  category: "tecnologia", c1: "#4a98ea", c2: "#10305a" },
-  { demo: true, name: "Vida e natureza",   description: "Exemplo: espaço de bem-estar",  category: "natureza",   c1: "#52c27c", c2: "#14452b" }
+  { demo: true, name: "Sabor em destaque", description: "Referência visual: gastronomia", category: "comida", image: "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=900&q=82", alt: "Hambúrguer artesanal com alface, queijo e pão tostado" },
+  { demo: true, name: "Moda com atitude", description: "Referência visual: moda", category: "moda", image: "https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=900&q=82", alt: "Pessoas escolhendo roupas em uma loja de moda" },
+  { demo: true, name: "Café & confeitaria", description: "Referência visual: cafeteria", category: "comida", image: "https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=900&q=82", alt: "Café sendo preparado em uma cafeteria" },
+  { demo: true, name: "Beleza em foco", description: "Referência visual: beleza", category: "beleza", image: "https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=900&q=82", alt: "Produtos de maquiagem organizados sobre uma bancada" },
+  { demo: true, name: "Tech que conecta", description: "Referência visual: tecnologia", category: "tecnologia", image: "https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=900&q=82", alt: "Equipe colaborando em computadores em um escritório" },
+  { demo: true, name: "Vida e natureza", description: "Referência visual: bem-estar", category: "natureza", image: "https://images.unsplash.com/photo-1545389336-cf090694435e?auto=format&fit=crop&w=900&q=82", alt: "Pessoa praticando alongamento em um espaço tranquilo" }
 ];
 
 // ============================================================
@@ -130,7 +130,7 @@ function renderCarousel() {
   setCarouselSpeed();
 
   $("portfolioDisclaimer").textContent = items.some(i => i.demo)
-    ? "Os cards coloridos são exemplos ilustrativos. Veja trabalhos reais no nosso Instagram."
+    ? "Imagens e nomes desta prévia são referências ilustrativas, não representam clientes ou trabalhos realizados. Veja projetos reais no nosso Instagram."
     : "";
 
   items.forEach((it, k) => {
@@ -167,6 +167,27 @@ function updateActive() {
 new IntersectionObserver(([e]) => { sectionVisible = e.isIntersecting; updateActive(); }, { threshold: 0.1 }).observe(clientsSection);
 setInterval(() => { if (!document.hidden) updateActive(); }, 400);
 renderCarousel();
+
+// ---------- Avaliações ----------
+let selectedRating = 0;
+document.querySelectorAll(".rating-picker button").forEach(button => button.addEventListener("click", () => {
+  selectedRating = Number(button.dataset.rating);
+  $("reviewRating").value = String(selectedRating);
+  document.querySelectorAll(".rating-picker button").forEach(star => {
+    const active = Number(star.dataset.rating) <= selectedRating;
+    star.textContent = active ? "★" : "☆";
+    star.setAttribute("aria-pressed", String(Number(star.dataset.rating) === selectedRating));
+  });
+}));
+$("reviewForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const status = $("reviewStatus");
+  if (!selectedRating) { status.textContent = "Escolha uma nota de 1 a 5 estrelas para continuar."; return; }
+  const subject = `Avaliação do site — ${$("reviewName").value.trim()}`;
+  const body = `Nome: ${$("reviewName").value.trim()}\nNota: ${selectedRating} de 5 estrelas\n\nAvaliação:\n${$("reviewMessage").value.trim()}`;
+  window.location.href = `mailto:${CFG.CONTACT_EMAIL || "five.studio235@gmail.com"}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  status.textContent = "Abrimos seu aplicativo de e-mail com a avaliação pronta. Envie a mensagem para concluir.";
+});
 
 // ---------- Faixa de valores ----------
 const tickerTrack = $("tickerTrack");

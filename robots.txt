@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://angeloospanhol-oss.github.io/Five_Studio/sitemap.xml

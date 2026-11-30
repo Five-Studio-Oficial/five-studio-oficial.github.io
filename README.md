@@ -18,13 +18,17 @@ robots.txt, sitemap.xml, site.webmanifest
 .htaccess / netlify.toml / vercel.json   configurações de servidor (use só a da sua hospedagem)
 ```
 
-## Antes de publicar (obrigatório)
-1. **Domínio:** troque `https://SEU-DOMINIO.com.br` pelo endereço real em `index.html`, `privacidade.html`, `termos.html`, `robots.txt` e `sitemap.xml` (localizar e substituir em todos os arquivos).
-2. **Formulário de contato:** crie um formulário em um serviço como Formspree e cole o endereço em `FORM_ENDPOINT` no `config.js`. Sem isso, o formulário abre o app de e-mail do visitante.
-3. **Analytics:** crie uma propriedade no Google Analytics 4 e cole o ID (`G-XXXXXXXXXX`) em `ANALYTICS_ID`. Ele só carrega se o visitante aceitar os cookies.
-4. **WhatsApp:** preencha `WHATSAPP_NUMBER` (ex.: `"5549999999999"`) para o botão aparecer.
-5. **Anti-spam extra (opcional):** crie um site no Cloudflare Turnstile e cole só a chave pública em `TURNSTILE_SITE_KEY`.
-6. **Textos legais:** peça a um advogado para revisar `privacidade.html` e `termos.html` e, se tiverem CNPJ, razão social e endereço, acrescente.
+## Publicação e Google
+O fluxo em `.github/workflows/pages.yml` publica o site quando há atualização na branch `main`. No repositório, ative **Settings → Pages → Build and deployment → GitHub Actions**. Endereço público previsto: `https://angeloospanhol-oss.github.io/Five_Studio/`.
+
+`robots.txt` e `sitemap.xml` já apontam para esse endereço. Depois da publicação, adicione o site ao Google Search Console e envie o sitemap. A inclusão nos resultados pode levar tempo e não é garantida. Para usar outro domínio no futuro, atualize os endereços em `index.html`, `privacidade.html`, `termos.html`, `robots.txt` e `sitemap.xml`.
+
+## Antes de divulgar
+1. **Formulário de contato:** crie um formulário em um serviço como Formspree e cole o endereço em `FORM_ENDPOINT` no `config.js`. Sem isso, o formulário abre o app de e-mail do visitante.
+2. **Analytics:** crie uma propriedade no Google Analytics 4 e cole o ID (`G-XXXXXXXXXX`) em `ANALYTICS_ID`. Ele só carrega se o visitante aceitar os cookies.
+3. **WhatsApp:** preencha `WHATSAPP_NUMBER` (ex.: `"5549999999999"`) para o botão aparecer.
+4. **Anti-spam extra (opcional):** crie um site no Cloudflare Turnstile e cole só a chave pública em `TURNSTILE_SITE_KEY`.
+5. **Textos legais:** revise `privacidade.html` e `termos.html` antes da divulgação.
 
 ## HTTPS forçado
 - Apache/cPanel (Hostinger, Locaweb etc.): use o `.htaccess` (já redireciona e adiciona cabeçalhos de segurança).
