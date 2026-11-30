@@ -566,3 +566,9 @@ body::before{
 .site-header .brand{display:flex;width:148px;height:80px;min-width:0;align-items:center;justify-content:flex-start;overflow:hidden;text-decoration:none}
 .site-header .brand-img{display:block;width:100%;height:100%;object-fit:contain;mix-blend-mode:normal}
 @media(max-width:760px){.site-header .brand{width:118px;height:65px}}
+
+
+/* Enquadra a marca, cortando o espaço vazio do arquivo original */
+.site-header .brand{position:relative;width:148px;height:84px;min-width:148px;overflow:hidden}
+.site-header .brand-img{position:absolute;left:50%;top:50%;width:300px;height:auto;max-width:none;flex:none;transform:translate(-50%,-50%);object-fit:contain}
+@media(max-width:760px){.site-header .brand{width:124px;height:82px;min-width:124px}.site-header .brand-img{width:260px}}
