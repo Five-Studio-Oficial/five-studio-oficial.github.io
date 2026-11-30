@@ -15,9 +15,9 @@ const CFG = window.SITE_CONFIG || {};
     const menuOpen = document.querySelector("#mainNav")?.classList.contains("open");
     if (currentY < 80 || menuOpen) {
       header.classList.remove("is-hidden");
-    } else if (currentY - previousY > 8) {
+    } else if (currentY - previousY > 2) {
       header.classList.add("is-hidden");
-    } else if (previousY - currentY > 8) {
+    } else if (previousY - currentY > 2) {
       header.classList.remove("is-hidden");
     }
     previousY = currentY;
