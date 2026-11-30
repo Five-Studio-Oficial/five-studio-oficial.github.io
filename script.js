@@ -4,6 +4,32 @@
 // ============================================================
 const CFG = window.SITE_CONFIG || {};
 
+// Esconde o cabeçalho ao rolar para baixo e mostra ao voltar para cima.
+(function hideHeaderOnScroll() {
+  const header = document.querySelector(".site-header");
+  if (!header) return;
+  let previousY = window.scrollY;
+  let scheduled = false;
+  const update = () => {
+    const currentY = window.scrollY;
+    const menuOpen = document.querySelector("#mainNav")?.classList.contains("open");
+    if (currentY < 80 || menuOpen) {
+      header.classList.remove("is-hidden");
+    } else if (currentY - previousY > 8) {
+      header.classList.add("is-hidden");
+    } else if (previousY - currentY > 8) {
+      header.classList.remove("is-hidden");
+    }
+    previousY = currentY;
+    scheduled = false;
+  };
+  window.addEventListener("scroll", () => {
+    if (scheduled) return;
+    scheduled = true;
+    window.requestAnimationFrame(update);
+  }, { passive: true });
+})();
+
 // Velocidades (pixels por segundo). Menor = mais lento.
 const CAROUSEL_SPEED = 45;
 const TICKER_SPEED = 35;
