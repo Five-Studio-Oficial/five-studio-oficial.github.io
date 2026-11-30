@@ -549,3 +549,13 @@ body::before{
 .site-header .brand-img{mix-blend-mode:darken}
 .site-header.is-hidden{transform:translateY(-105%)}
 @media(prefers-reduced-motion:reduce){.site-header{transition:none}}
+
+
+/* Logotipo somente em texto no cabeçalho */
+.site-header .brand{width:auto;height:auto;min-width:142px;overflow:visible;text-decoration:none}
+.brand-wordmark{display:flex;flex-direction:column;gap:2px;line-height:1}
+.brand-wordmark strong{font:700 20px/1 var(--display);letter-spacing:-.7px;color:#f3eff8}
+.brand-wordmark small{font:600 7px/1.2 var(--display);letter-spacing:1.65px;color:#aaa4b2}
+.site-header{transition:transform .2s ease-out,background-color .28s ease}
+@media(max-width:760px){.site-header .brand{min-width:0}.brand-wordmark strong{font-size:18px}}
+@media(prefers-reduced-motion:reduce){.site-header{transition:none}}
