@@ -542,3 +542,10 @@ body::before{
 .contact-strip-arrow{flex:0 0 auto;margin-left:auto;color:#c69aff;font-size:18px}
 @media(max-width:900px){.contact-strip-inner{grid-template-columns:1fr;gap:25px}.contact-strip-heading p{max-width:none}.contact-strip-links{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.contact-strip{padding:48px 0;margin-top:12px}.contact-strip-links{grid-template-columns:1fr;gap:12px}.contact-strip-card{min-height:90px;padding:15px}.contact-strip-card strong{font-size:13px}}
+
+
+/* Cabeçalho acompanha a direção da rolagem */
+.site-header{background:#09090b;transition:transform .28s ease,background-color .28s ease;will-change:transform}
+.site-header .brand-img{mix-blend-mode:darken}
+.site-header.is-hidden{transform:translateY(-105%)}
+@media(prefers-reduced-motion:reduce){.site-header{transition:none}}
