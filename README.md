@@ -19,7 +19,7 @@ robots.txt, sitemap.xml, site.webmanifest
 ```
 
 ## Publicação e Google
-O fluxo em `.github/workflows/pages.yml` publica o site quando há atualização na branch `main`. No repositório, ative **Settings → Pages → Build and deployment → GitHub Actions**. Endereço público previsto: `https://angeloospanhol-oss.github.io/Five_Studio/`.
+O GitHub Pages publica o site automaticamente a partir da branch `main`. Endereço público: `https://angeloospanhol-oss.github.io/Five_Studio/`.
 
 `robots.txt` e `sitemap.xml` já apontam para esse endereço. Depois da publicação, adicione o site ao Google Search Console e envie o sitemap. A inclusão nos resultados pode levar tempo e não é garantida. Para usar outro domínio no futuro, atualize os endereços em `index.html`, `privacidade.html`, `termos.html`, `robots.txt` e `sitemap.xml`.
 
